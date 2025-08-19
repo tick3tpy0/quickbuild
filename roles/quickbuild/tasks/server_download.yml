@@ -1,0 +1,8 @@
+---
+- name: "Download QuickBuild Server file"
+  ansible.builtin.get_url:
+    url: "{{ quickbuild_server_download_url }}"
+    dest: "/tmp/quickbuild-server-{{ quickbuild_version }}-linux-x64.tar.gz"
+    mode: '0644'
+  tags: server_download
+  delegate_to: localhost

@@ -1,0 +1,37 @@
+---
+- name: "Unarchive QuickBuild Server file"
+  ansible.builtin.unarchive:
+    src: "/tmp/quickbuild-server-{{ quickbuild_version }}-linux-x64.tar.gz"
+    dest: "/opt/"
+    remote_src: yes
+  become: yes
+  tags: server
+  delegate_to: "{{ target_host_name }}"
+
+- name: "Update QuickBuild Server directory name"
+  ansible.builtin.command: "mv /opt/quickbuild-{{ quickbuild_version }} {{ quickbuild_server_home }}"
+  args:
+    creates: "{{ quickbuild_server_home }}"
+  become: yes
+  tags: server
+  delegate_to: "{{ target_host_name }}"
+
+- name: "Create service file for Quickbuild Server"
+  ansible.builtin.template:
+    src: "{{ role_path }}/templates/quickbuild-server.service.j2"
+    dest: "/etc/systemd/system/quickbuild-server.service"
+    mode: '0644'
+  become: yes
+  tags: server
+  delegate_to: "{{ target_host_name }}"
+  notify:
+    - restart quickbuild server
+
+- name: "Start and enable QuickBuild Server service"
+  ansible.builtin.systemd:
+    name: quickbuild-server
+    state: started
+    enabled: yes
+  become: yes
+  tags: server
+  delegate_to: "{{ target_host_name }}"

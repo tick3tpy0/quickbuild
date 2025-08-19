@@ -1,0 +1,8 @@
+---
+- name: "Download QuickBuild Agent file"
+  ansible.builtin.get_url:
+    url: "{{ quickbuild_agent_download_url }}"
+    dest: "/tmp/quickbuild-agent-{{ quickbuild_version }}-linux-x64.tar.gz"
+    mode: '0644'
+  tags: agent_download
+  delegate_to: localhost

@@ -1,0 +1,20 @@
+---
+- name: Include server download tasks
+  ansible.builtin.include_tasks: server_download.yml
+  tags: server_download
+  delegate_to: localhost
+
+- name: Include agent download tasks
+  ansible.builtin.include_tasks: agent_download.yml
+  tags: agent_download
+  delegate_to: localhost
+
+- name: Include server installation tasks
+  ansible.builtin.include_tasks: server.yml
+  tags: server
+  delegate_to: "{{ target_host_name }}"
+
+- name: Include agent installation tasks
+  ansible.builtin.include_tasks: agent.yml
+  tags: agent
+  delegate_to: "{{ target_host_name }}"

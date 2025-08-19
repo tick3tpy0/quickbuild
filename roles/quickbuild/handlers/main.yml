@@ -1,0 +1,12 @@
+---
+- name: restart quickbuild server
+  ansible.builtin.systemd:
+    name: quickbuild-server
+    state: restarted
+  become: yes
+
+- name: restart quickbuild agent
+  ansible.builtin.systemd:
+    name: quickbuild-agent
+    state: restarted
+  become: yes

@@ -1,0 +1,12 @@
+---
+- name: Quickbuild Server/Agent Playbook
+  hosts: all
+  gather_facts: no
+  vars_files:
+    - roles/quickbuild/vars/main.yml
+  vars:
+    target_host_name: "{{ host_name_var | default('localhost') }}"
+  roles:
+    - role: quickbuild
+      tags:
+        - always
